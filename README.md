@@ -2,7 +2,7 @@
 
 Bản nâng cấp từ **Ngọc Rồng Offline 2.0.6 by Kkrot**, tích hợp sẵn **Auto-Update qua GitHub Releases**.
 
-> Tải bản mới nhất tại: https://github.com/duykhang020806/DragonBallOffline/releases/latest
+Góp ý lỗi tại: https://tally.so/r/8NGNWx
 
 ## Tính năng & nâng cấp
 
