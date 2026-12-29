@@ -1,8 +1,8 @@
 param(
     [string]$BaseApk = ".\build\Ngoc.Rong.Offline_mod.apk",
-    [string]$Jdk8 = "C:\Program Files\Java\jdk1.8.0_202",
-    [string]$SdkDir = "D:\Documents\Nokia\sdk\S60_3rd_FP2_SDK_v1.1",
-    [string]$BytecodeViewerJar = "D:\Documents\MyProject\MOD\ChekKeyLog\Tool\Bytecode-Viewer-2.13.2.jar",
+    [string]$Jdk8 = $env:JAVA8_HOME,
+    [string]$SdkDir = $env:J2ME_SDK_DIR,
+    [string]$BytecodeViewerJar = $env:BYTECODE_VIEWER_JAR,
     [string]$OutDir = ".\build\j2me\dist",
     [switch]$IncludeX3
 )
@@ -19,16 +19,20 @@ $ModClsDir = Join-Path $WorkDir "mod_cls"
 $AllClsDir = Join-Path $WorkDir "all_cls"
 $PreverDir = Join-Path $WorkDir "preverified"
 
+if (-not (Test-Path $BaseApk)) { throw "BaseApk not found: $BaseApk" }
+if ([string]::IsNullOrWhiteSpace($Jdk8)) { throw "JDK 8 path is missing. Pass -Jdk8 <path> or set JAVA8_HOME." }
+if ([string]::IsNullOrWhiteSpace($SdkDir)) { throw "J2ME SDK path is missing. Pass -SdkDir <path> or set J2ME_SDK_DIR." }
+if ([string]::IsNullOrWhiteSpace($BytecodeViewerJar)) { throw "Bytecode-Viewer jar path is missing. Pass -BytecodeViewerJar <path> or set BYTECODE_VIEWER_JAR." }
+
 $Javac = Join-Path $Jdk8 "bin\javac.exe"
 $Java = Join-Path $Jdk8 "bin\java.exe"
 $Preverify = Join-Path $SdkDir "bin\preverify.exe"
 $SdkLib = Join-Path $SdkDir "lib"
 $BootCp = "$SdkLib\JSR139.jar;$SdkLib\midp20.jar;$SdkLib\JSR135.jar;$SdkLib\JSR75.jar;$SdkLib\JSR82.jar;$SdkLib\JSR184.jar;$SdkLib\wma20.jar"
 
-if (-not (Test-Path $BaseApk)) { throw "BaseApk not found: $BaseApk" }
-if (-not (Test-Path $Javac)) { throw "JDK 8 javac not found: $Javac" }
-if (-not (Test-Path $Preverify)) { throw "preverify.exe not found: $Preverify" }
-if (-not (Test-Path $BytecodeViewerJar)) { throw "Bytecode-Viewer jar (dex2jar+ASM) not found: $BytecodeViewerJar" }
+if (-not (Test-Path $Javac)) { throw "JDK 8 javac not found: $Javac. Pass -Jdk8 <path> or set JAVA8_HOME." }
+if (-not (Test-Path $Preverify)) { throw "J2ME SDK preverify.exe not found: $Preverify. Pass -SdkDir <path> or set J2ME_SDK_DIR." }
+if (-not (Test-Path $BytecodeViewerJar)) { throw "Bytecode-Viewer jar (dex2jar+ASM) not found: $BytecodeViewerJar. Pass -BytecodeViewerJar <path> or set BYTECODE_VIEWER_JAR." }
 
 foreach ($d in @($SmaliGameDir, $BridgeClsDir, $ModClsDir, $AllClsDir, $PreverDir)) {
     if (Test-Path $d) { Remove-Item -Recurse -Force $d }

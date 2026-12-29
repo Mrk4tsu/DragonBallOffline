@@ -19,7 +19,6 @@ public final class ModLog {
     public static void logError(String tag, Throwable t) {
         String line = "ERR[" + tag + "]: " + (t != null ? t.toString() : "null");
         log(line);
-        System.err.println(line);
     }
 
     public static synchronized String dump() {
