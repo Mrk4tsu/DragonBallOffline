@@ -24,3 +24,10 @@ Góp ý lỗi tại: https://tally.so/r/8NGNWx
 - **Thông báo nhặt đồ:** hiện tên vật phẩm mỗi khi nhặt đồ rơi ra.
 - **Menu mod gọn gàng:** gom nhóm các mục `Boss`, `Linh tinh`, `Menu TNSM`, `Nhiệm vụ`, thêm nút `Lấy item`, chọn đủ 5 loại đệ tử kèm cảnh báo tháo đồ, thêm nút `Tốc độ game` (1x–10x).
 - **Phím tắt & Chat:** bấm **Chat** để mở menu cheat hoặc chat `cheat`; chat `cheat2`, `cheat3`, `cheat4`... để tăng tốc độ game; chat `m<số map>` để dịch chuyển nhanh (vd: `m5` sang Đảo Kamê).
+- **Chế độ chơi:** thêm mô tả rõ 3 chế độ **Dễ / Gốc / Khó** khi tạo nhân vật mới.
+- **Menu cheat an toàn:** menu cheat giờ chỉ có (`Tốc độ game`, `Boss`, `Mini Boss`); chat `xacnhancheat` để mở full toàn bộ menu cheat; cheat đủ rồi thì về gặp NPC ở nhà chọn **Tắt cheat** để trở về menu cheat an toàn (khi tắt cheat sẽ không thể TP thẳng tới Boss).
+- **Bot PK dạo:** chat `"pk ko"`, `"pk"`, `"solo"` để gạ PK, hoặc có tỉ lệ ngẫu nhiên bot tự chạy lại mời bạn PK.
+- **Cải trang Xên & Mabư:** bổ sung hiệu ứng option cho dòng cải trang Xên & Mabư.
+- **Hướng dẫn LAN:** bổ sung mô tả cách chơi mạng LAN.
+- **ĐHVT:** điều chỉnh lại Giải Ngoại hạng ở ĐHVT.
+- **Ăn Trộm:** hạ gục Ăn trộm sẽ nhận được cơn mưa ngọc xanh.
