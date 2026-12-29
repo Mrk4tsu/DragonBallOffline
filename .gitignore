@@ -11,3 +11,8 @@ dex22_out/
 __pycache__/
 *.pyc
 *.class
+
+# Private notes & local release scripts
+MOD_CHANGELOG.md
+SPEC_*.md
+scripts/publish_release.ps1
