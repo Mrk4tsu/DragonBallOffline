@@ -678,7 +678,7 @@
 
     move-result-object p1
 
-    const-string v0, ".\nTi\u1ebfn tr\u00ecnh c\u0169 ch\u1ec9 b\u1ecb ghi \u0111\u00e8 khi t\u1ea1o nh\u00e2n v\u1eadt m\u1edbi th\u00e0nh c\u00f4ng."
+    const-string v0, ".\nTi\u1ebfn tr\u00ecnh c\u0169 ch\u1ec9 b\u1ecb ghi \u0111\u00e8 khi t\u1ea1o nh\u00e2n v\u1eadt m\u1edbi th\u00e0nh c\u00f4ng.\nN\u1ebfu b\u1ea1n mu\u1ed1n Login v\u00e0o acc c\u0169 h\u00e3y b\u1ea5m \u0111\u1ed5i T\u00e0i kho\u1ea3n ch\u1ecdn \u0111\u00fang acc n\u00e0y. N\u1ebfu b\u1ea5m \u0111\u1ed3ng \u00fd, s\u1ebd xo\u00e1 acc hi\u1ec7n t\u1ea1i v\u00e0 t\u1ea1o acc m\u1edbi"
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
