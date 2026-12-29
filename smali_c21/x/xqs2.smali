@@ -10240,7 +10240,7 @@
 
     const-wide v6, 0x9502f9000L
 
-    goto :cond_85
+    return-void
 
     iget-wide v8, p0, Lx/x7cd;->xwro:J
 

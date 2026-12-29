@@ -3089,7 +3089,7 @@
 
     move-result v10
 
-    const/16 v11, 0x2d
+    const/16 v11, 0x5
 
     if-ge v10, v11, :cond_early_miss
 
