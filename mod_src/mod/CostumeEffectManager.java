@@ -4,6 +4,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Vector;
@@ -61,7 +62,7 @@ public final class CostumeEffectManager {
     private static Field fCharBlinded;
     private static Method mCharChat;
 
-    private static boolean wasPlayerBlinded = false;
+    private static final HashSet<Object> blindedChars = new HashSet<Object>();
     private static final String[] TDHS_CHATS = new String[] {
         "Chói mắt quá",
         "Mù mắt ta rồi",
@@ -207,27 +208,31 @@ public final class CostumeEffectManager {
                 clearAllStates(me);
                 lastMapId = mapId;
                 hasPlayerPrev = false;
-                wasPlayerBlinded = false;
+                blindedChars.clear();
                 return;
+            }
+
+            Vector chars = (Vector) fMapChars.get(null);
+
+            // Player, bot player, mini-boss, boss bị choáng / Thái Dương Hạ San
+            if (fCharBlinded != null && mCharChat != null) {
+                checkBlindedChat(me, now, 0);
+                if (chars != null) {
+                    int n = chars.size();
+                    for (int i = 0; i < n; i++) {
+                        Object ch = chars.elementAt(i);
+                        if (ch != null && ch != me) {
+                            checkBlindedChat(ch, now, i + 1);
+                        }
+                    }
+                }
             }
 
             if (isDead(me)) {
                 clearAllStates(me);
-                wasPlayerBlinded = false;
                 return;
             }
 
-            // Player bị choáng / Thái Dương Hạ San
-            if (fCharBlinded != null && mCharChat != null) {
-                boolean blinded = fCharBlinded.getBoolean(me);
-                if (blinded && !wasPlayerBlinded) {
-                    int idx = (int) ((now ^ (now >>> 16)) & 0x7fffffffL) % TDHS_CHATS.length;
-                    mCharChat.invoke(me, TDHS_CHATS[idx]);
-                }
-                wasPlayerBlinded = blinded;
-            }
-
-            Vector chars = (Vector) fMapChars.get(null);
             Vector mobs = (Vector) fMapMobs.get(null);
             int px = fCharX.getInt(me);
             int py = fCharY.getInt(me);
@@ -323,6 +328,23 @@ public final class CostumeEffectManager {
             playerPrevY = fCharY.getInt(me);
             hasPlayerPrev = true;
         } catch (Throwable ignored) {}
+    }
+
+    private static void checkBlindedChat(Object ch, long now, int salt) throws Exception {
+        if (ch == null) return;
+        if (isDead(ch)) {
+            blindedChars.remove(ch);
+            return;
+        }
+        boolean blinded = fCharBlinded.getBoolean(ch);
+        if (blinded) {
+            if (blindedChars.add(ch)) {
+                int idx = (int) ((now ^ (now >>> 16) ^ (salt * 31L)) & 0x7fffffffL) % TDHS_CHATS.length;
+                mCharChat.invoke(ch, TDHS_CHATS[idx]);
+            }
+        } else {
+            blindedChars.remove(ch);
+        }
     }
 
     private static boolean isDead(Object ch) throws IllegalAccessException {

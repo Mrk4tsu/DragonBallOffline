@@ -52818,17 +52818,9 @@
 
     const/16 v4, 0x8
 
-    if-ne v3, v4, :cond_1b4
+    if-eq v3, v4, :cond_bf_ok1
 
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v3
-
-    if-eqz v3, :cond_1b4
-
-    iget-byte v3, v3, Lx/xyhq;->x4qd:B
-
-    if-eqz v3, :cond_1b4
+    goto/16 :cond_1b4
 
     :cond_bf_ok1
     const-wide/16 v3, 0x0
@@ -93887,7 +93879,19 @@
 
     if-nez v0, :cond_26
 
-    goto :goto_33
+    invoke-static {p0}, Lx/xle6;->xvkd(I)Lx/xyhq;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_33
+
+    iget-byte v2, v2, Lx/xyhq;->x4qd:B
+
+    const/16 v0, 0x8
+
+    if-ne v2, v0, :cond_33
+
+    return v3
 
     :cond_26
     invoke-static {p0}, Lx/xnla;->x3u4(I)Lx/x6we;
