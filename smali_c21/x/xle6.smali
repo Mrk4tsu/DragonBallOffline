@@ -50335,6 +50335,12 @@
     :cond_5
     iget v1, v0, Lx/x6qt;->x3u4:I
 
+    sget v6, Lx/x2qg;->xz82:I
+
+    move-wide/from16 v7, p2
+
+    invoke-static {v1, p0, v6, v7, v8}, Lmod/SmartBotAI;->onDuelEnded(IZIJ)V
+
     invoke-static {v1}, Lx/xle6;->x4qd(I)Lx/x6we;
 
     move-result-object v1
@@ -70195,6 +70201,8 @@
     if-nez v0, :cond_duel_active
 
     sget v1, Lx/x2qg;->xz82:I
+
+    invoke-static {v1, v4, v5}, Lmod/SmartBotAI;->tick(IJ)V
 
     invoke-static {v1, v4, v5}, Lmod/AdminMenu;->pollReadyPvpDuel(IJ)I
 

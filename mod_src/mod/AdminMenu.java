@@ -3520,6 +3520,7 @@ public final class AdminMenu {
             if (!resolved || mGetChatTf == null || fChatTfShow == null) return false;
             Object chatTf = mGetChatTf.invoke(null);
             if (chatTf == null || !fChatTfShow.getBoolean(chatTf)) return false;
+            SmartBotAI.onPlayerChat(s);
             String t = s.trim().toLowerCase();
             if (t.length() < 2 || t.length() > 5 || t.charAt(0) != 'm') return false;
             for (int i = 1; i < t.length(); i++) {
@@ -3589,6 +3590,42 @@ public final class AdminMenu {
         pendingDuelBotId = -1;
         pendingDuelMapId = -1;
         pendingDuelAcceptAt = 0L;
+    }
+
+    public static void acceptBotChallengeNow(int botId, int mapId, long now) {
+        if (botId <= 0) return;
+        pendingDuelBotId = botId;
+        pendingDuelMapId = mapId;
+        pendingDuelAcceptAt = now;
+    }
+
+    public static void queueBotCapsuleLeave(int botId, int mapId, long now) {
+        if (botId <= 0) return;
+        if (mapId != bfLastMapId) {
+            for (int i = 0; i < MAX_BF_QUEUE; i++) {
+                bfBotIds[i] = 0;
+                bfMapIds[i] = -1;
+                bfReadyAt[i] = 0L;
+                bfRevive[i] = false;
+            }
+            bfLastMapId = mapId;
+        }
+        int free = -1;
+        for (int i = 0; i < MAX_BF_QUEUE; i++) {
+            if (bfBotIds[i] == botId) {
+                bfReadyAt[i] = now + 2200L;
+                bfRevive[i] = false;
+                return;
+            }
+            if (free < 0 && bfBotIds[i] <= 0) {
+                free = i;
+            }
+        }
+        if (free < 0) free = 0;
+        bfBotIds[free] = botId;
+        bfMapIds[free] = mapId;
+        bfReadyAt[free] = now + 2200L;
+        bfRevive[free] = false;
     }
 
     public static boolean rollBlackFlag60() {
