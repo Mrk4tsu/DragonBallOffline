@@ -3432,6 +3432,37 @@
     :pswitch_b69
     const-string v0, "Con c\u1ed1 g\u1eafng theo Tr\u01b0\u1edfng L\u00e3o Guru h\u1ecdc th\u00e0nh t\u00e0i, \u0111\u1eebng lo l\u1eafng cho ta."
 
+    invoke-static {}, Lmod/AdminMenu;->isCheatUnlocked()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_b69_plain
+
+    new-instance v1, Lx/x8vb;
+
+    const-string v2, "N\u00f3i chuy\u1ec7n"
+
+    const/16 v3, 0x2f8
+
+    const/4 v4, 0x0
+
+    invoke-direct {v1, v2, v3, v4}, Lx/x8vb;-><init>(Ljava/lang/String;II)V
+
+    new-instance v2, Lx/x8vb;
+
+    const-string v3, "T\u1eaft cheat"
+
+    const/16 v5, 0x2f7
+
+    invoke-direct {v2, v3, v5, v4}, Lx/x8vb;-><init>(Ljava/lang/String;II)V
+
+    invoke-static {v0, v1, v2}, Lx/x0lg;->x3u4(Ljava/lang/String;Lx/x8vb;Lx/x8vb;)Lx/x4kj;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_b69_plain
     invoke-static {v0}, Lx/x0lg;->x3u4(Ljava/lang/String;)Lx/x4kj;
 
     move-result-object v0
@@ -3441,6 +3472,37 @@
     :pswitch_b70
     const-string v0, "Con c\u1ed1 g\u1eafng theo Vua Vegeta h\u1ecdc th\u00e0nh t\u00e0i, \u0111\u1eebng lo l\u1eafng cho ta."
 
+    invoke-static {}, Lmod/AdminMenu;->isCheatUnlocked()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_b70_plain
+
+    new-instance v1, Lx/x8vb;
+
+    const-string v2, "N\u00f3i chuy\u1ec7n"
+
+    const/16 v3, 0x2f8
+
+    const/4 v4, 0x0
+
+    invoke-direct {v1, v2, v3, v4}, Lx/x8vb;-><init>(Ljava/lang/String;II)V
+
+    new-instance v2, Lx/x8vb;
+
+    const-string v3, "T\u1eaft cheat"
+
+    const/16 v5, 0x2f7
+
+    invoke-direct {v2, v3, v5, v4}, Lx/x8vb;-><init>(Ljava/lang/String;II)V
+
+    invoke-static {v0, v1, v2}, Lx/x0lg;->x3u4(Ljava/lang/String;Lx/x8vb;Lx/x8vb;)Lx/x4kj;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_b70_plain
     invoke-static {v0}, Lx/x0lg;->x3u4(Ljava/lang/String;)Lx/x4kj;
 
     move-result-object v0
@@ -3450,6 +3512,37 @@
     :pswitch_b77
     const-string v0, "Con c\u1ed1 g\u1eafng theo Quy L\u00e3o Kame h\u1ecdc th\u00e0nh t\u00e0i, \u0111\u1eebng lo l\u1eafng cho ta."
 
+    invoke-static {}, Lmod/AdminMenu;->isCheatUnlocked()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_b77_plain
+
+    new-instance v1, Lx/x8vb;
+
+    const-string v2, "N\u00f3i chuy\u1ec7n"
+
+    const/16 v3, 0x2f8
+
+    const/4 v4, 0x0
+
+    invoke-direct {v1, v2, v3, v4}, Lx/x8vb;-><init>(Ljava/lang/String;II)V
+
+    new-instance v2, Lx/x8vb;
+
+    const-string v3, "T\u1eaft cheat"
+
+    const/16 v5, 0x2f7
+
+    invoke-direct {v2, v3, v5, v4}, Lx/x8vb;-><init>(Ljava/lang/String;II)V
+
+    invoke-static {v0, v1, v2}, Lx/x0lg;->x3u4(Ljava/lang/String;Lx/x8vb;Lx/x8vb;)Lx/x4kj;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_b77_plain
     invoke-static {v0}, Lx/x0lg;->x3u4(Ljava/lang/String;)Lx/x4kj;
 
     move-result-object v0

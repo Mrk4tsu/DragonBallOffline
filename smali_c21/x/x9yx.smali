@@ -14,6 +14,8 @@
 
 .field private x3u4:Z
 
+.field private x004:B
+
 .field private xvkd:I
 
 
@@ -1135,7 +1137,7 @@
 
 # virtual methods
 .method public x3u4(ILjava/lang/Object;)V
-    .registers 6
+    .registers 7
 
     const/16 p2, 0x64
 
@@ -1171,9 +1173,67 @@
 
     if-gt p1, v1, :cond_32
 
+    sub-int/2addr p1, p2
+
+    int-to-byte p1, p1
+
+    iput-byte p1, p0, Lx/x9yx;->x004:B
+
+    if-nez p1, :cond_diff_check_1
+
+    const-string p1, "D\u1ec5: x2 TNSM, v\u00e0ng, ng\u1ecdc nh\u1eb7t \u0111\u01b0\u1ee3c v\u00e0 ch\u1ec9 s\u1ed1, h\u1ed3i HP/KI t\u1ed1i thi\u1ec3u 30% v\u00e0 th\u00eam \u01b0u \u0111\u00e3i NPC.\nTi\u1ebfp t\u1ee5c ch\u1ecdn ch\u1ebf \u0111\u1ed9 n\u00e0y?"
+
+    goto :goto_diff_msg
+
+    :cond_diff_check_1
+    const/4 v1, 0x1
+
+    if-ne p1, v1, :cond_diff_hard
+
+    const-string p1, "G\u1ed1c (C\u1ed5 \u0111i\u1ec3n): m\u1ecdi th\u1ee9 x1 \u0111\u00fang c\u00e2n b\u1eb1ng m\u1eb7c \u0111\u1ecbnh c\u1ee7a game.\nTi\u1ebfp t\u1ee5c ch\u1ecdn ch\u1ebf \u0111\u1ed9 n\u00e0y?"
+
+    goto :goto_diff_msg
+
+    :cond_diff_hard
+    const-string p1, "Kh\u00f3: Gi\u1ea3m \u0111i m\u1ed9t n\u1eeda ch\u1ec9 s\u1ed1 b\u1ea3n th\u00e2n, TNSM v\u00e0 ph\u1ea7n th\u01b0\u1edfng nh\u1eadn \u0111\u01b0\u1ee3c.\nTi\u1ebfp t\u1ee5c ch\u1ecdn ch\u1ebf \u0111\u1ed9 n\u00e0y?"
+
+    :goto_diff_msg
+    new-instance p2, Lx/xav5;
+
+    const-string v0, "\u0110\u1ed3ng \u00fd"
+
+    const/16 v1, 0x190
+
+    const/4 v2, 0x0
+
+    invoke-direct {p2, v0, p0, v1, v2}, Lx/xav5;-><init>(Ljava/lang/String;Lx/x5j3;ILjava/lang/Object;)V
+
+    new-instance v0, Lx/xav5;
+
+    const-string v1, "H\u1ee7y"
+
+    const/16 v3, 0x191
+
+    invoke-direct {v0, v1, p0, v3, v2}, Lx/xav5;-><init>(Ljava/lang/String;Lx/x5j3;ILjava/lang/Object;)V
+
+    invoke-static {p1, p2, v0}, Lx/xjcx;->x3u4(Ljava/lang/String;Lx/xav5;Lx/xav5;)V
+
+    return-void
+
+    :cond_32
+    const/16 p2, 0x190
+
+    if-ne p1, p2, :cond_diff_cancel
+
+    const/4 p1, 0x0
+
+    sput-object p1, Lx/xjcx;->x3u4:Lx/xvcv;
+
     iget v1, p0, Lx/x9yx;->x3u4:I
 
     iget-boolean v2, p0, Lx/x9yx;->x3u4:Z
+
+    iget-byte p1, p0, Lx/x9yx;->x004:B
 
     iput v0, p0, Lx/x9yx;->x3u4:I
 
@@ -1183,18 +1243,29 @@
 
     move-result v0
 
-    if-eqz v0, :cond_31
-
-    sub-int/2addr p1, p2
-
-    int-to-byte p1, p1
+    if-eqz v0, :cond_diff_ok_end
 
     invoke-static {v1, v2, p1}, Lx/x9yx;->x3u4(IZB)V
 
-    :cond_31
+    :cond_diff_ok_end
     return-void
 
-    :cond_32
+    :cond_diff_cancel
+    const/16 p2, 0x191
+
+    if-ne p1, p2, :cond_diff_c9
+
+    iput v0, p0, Lx/x9yx;->x3u4:I
+
+    iput-boolean v0, p0, Lx/x9yx;->x3u4:Z
+
+    const/4 p1, 0x0
+
+    sput-object p1, Lx/xjcx;->x3u4:Lx/xvcv;
+
+    return-void
+
+    :cond_diff_c9
     const/16 p2, 0xc9
 
     if-ne p1, p2, :cond_3f

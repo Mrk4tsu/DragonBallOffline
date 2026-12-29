@@ -1,5 +1,7 @@
 package mod;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -17,6 +19,15 @@ import x.xfi1;
 import x.xvdb;
 
 public final class AdminMenu {
+    private static final String PREFS_NAME = "nro_mod_prefs";
+    private static final String PREF_CHEAT_UNLOCKED = "cheat_unlocked";
+    private static final String PREF_DHVT_LAST_REG = "dhvt_last_reg_ms";
+    private static final long DHVT_COOLDOWN_MS = 3600000L;
+    private static boolean cheatUnlockedFallback = false;
+    private static long dhvtLastRegFallback = 0L;
+    private static Method mShowDialog;
+    private static Method mCloseDialog;
+
     private static final String CHEAT_MENU_TAG = "offline cheat";
     private static final String ADMIN_LABEL = "Admin";
     private static final String BOSS_TITLE = "Boss";
@@ -586,6 +597,12 @@ public final class AdminMenu {
                     playLtnChonAiDay(false);
                 } else if (id == 432) {
                     playLtnChonAiDay(true);
+                } else if (id == 450) {
+                    closeDialogSafe();
+                    setCheatUnlocked(false);
+                    xab6.x3u4("Đã tắt menu cheat đầy đủ");
+                } else if (id == 451) {
+                    closeDialogSafe();
                 }
             } catch (Throwable t) {
                 ModLog.logError("AdminMenu.action(" + id + ")", t);
@@ -762,6 +779,8 @@ public final class AdminMenu {
             fMenu = findField(cXjcx, "x3u4", cXvdb, true);
             fPanel = findField(cXjcx, "x3u4", cX9jw, true);
             fCurrScr = findField(cXjcx, "x3u4", cXqfu, true);
+            mShowDialog = findMethod(cXjcx, "x3u4", void.class, true, String.class, cXav5, cXav5);
+            mCloseDialog = findMethod(cXjcx, "x9xs", void.class, true);
 
             fMenuItems = findField(cXvdb, "x3u4", cXfi1, false);
             fMenuShow = findField(cXvdb, "x3u4", boolean.class, false);
@@ -1189,7 +1208,16 @@ public final class AdminMenu {
                 Object first = items.elementAt(0);
                 if (first instanceof xav5) {
                     String cap = (String) fCmdCaption.get(first);
-                    if (ADMIN_LABEL.equals(cap)) return;
+                    if (ADMIN_LABEL.equals(cap) || "Tốc độ game".equals(cap)) return;
+                }
+                if (!isCheatUnlocked()) {
+                    xfi1 restricted = new xfi1(CHEAT_MENU_TAG);
+                    restricted.addElement(new xav5("Tốc độ game", ADMIN_LISTENER, 11, null));
+                    restricted.addElement(new xav5("Boss", ADMIN_LISTENER, 3, null));
+                    restricted.addElement(new xav5("Mini Boss", ADMIN_LISTENER, 4, null));
+                    fMenuShow.setBoolean(menu, false);
+                    menu.x3u4(restricted);
+                    return;
                 }
                 tnsmCmds.clear();
                 taskCmds.clear();
@@ -3221,6 +3249,10 @@ public final class AdminMenu {
 
     private static void teleportToBoss(int topId) {
         try {
+            if (!isCheatUnlocked()) {
+                xab6.x3u4("Hãy tự di chuyển đến đấy!");
+                return;
+            }
             BossTarget bt = bossTargets.get(Integer.valueOf(topId));
             if (bt == null) return;
             // Re-check live state right before teleporting (prevents jumping to a boss that just died or was never spawned)
@@ -3522,6 +3554,11 @@ public final class AdminMenu {
             if (chatTf == null || !fChatTfShow.getBoolean(chatTf)) return false;
             SmartBotAI.onPlayerChat(s);
             String t = s.trim().toLowerCase();
+            if ("xacnhancheat".equals(t)) {
+                setCheatUnlocked(true);
+                xab6.x3u4("Đã mở khóa đầy đủ tính năng cheat!");
+                return true;
+            }
             if (t.length() < 2 || t.length() > 5 || t.charAt(0) != 'm') return false;
             for (int i = 1; i < t.length(); i++) {
                 char c = t.charAt(i);
@@ -3590,6 +3627,75 @@ public final class AdminMenu {
         pendingDuelBotId = -1;
         pendingDuelMapId = -1;
         pendingDuelAcceptAt = 0L;
+    }
+
+    private static SharedPreferences getModPrefs() {
+        try {
+            Context ctx = javax.microedition.util.ContextHolder.getAppContext();
+            if (ctx != null) {
+                return ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            }
+        } catch (Throwable ignored) {}
+        return null;
+    }
+
+    public static boolean isCheatUnlocked() {
+        try {
+            SharedPreferences sp = getModPrefs();
+            if (sp != null) return sp.getBoolean(PREF_CHEAT_UNLOCKED, false);
+        } catch (Throwable ignored) {}
+        return cheatUnlockedFallback;
+    }
+
+    public static void setCheatUnlocked(boolean unlocked) {
+        cheatUnlockedFallback = unlocked;
+        try {
+            SharedPreferences sp = getModPrefs();
+            if (sp != null) sp.edit().putBoolean(PREF_CHEAT_UNLOCKED, unlocked).apply();
+        } catch (Throwable ignored) {}
+    }
+
+    private static void closeDialogSafe() {
+        try {
+            if (mCloseDialog != null) mCloseDialog.invoke(null);
+        } catch (Throwable ignored) {}
+    }
+
+    public static void openDisableCheatConfirm() {
+        try {
+            resolve();
+            if (mShowDialog != null) {
+                xav5 yes = new xav5("Tắt cheat", ADMIN_LISTENER, 450, null);
+                xav5 no = new xav5("Từ chối", ADMIN_LISTENER, 451, null);
+                mShowDialog.invoke(null, "Cheat chán rồi hả con!", yes, no);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    public static String checkDhvtCooldownMsg() {
+        long last = dhvtLastRegFallback;
+        try {
+            SharedPreferences sp = getModPrefs();
+            if (sp != null) last = sp.getLong(PREF_DHVT_LAST_REG, 0L);
+        } catch (Throwable ignored) {}
+        if (last <= 0L) return null;
+        long elapsed = System.currentTimeMillis() - last;
+        if (elapsed >= 0L && elapsed < DHVT_COOLDOWN_MS) {
+            long rem = DHVT_COOLDOWN_MS - elapsed;
+            long mins = (rem + 59999L) / 60000L;
+            if (mins < 1L) mins = 1L;
+            return "Bạn vừa tham gia giải đấu, vui lòng đợi " + mins + " phút nữa.";
+        }
+        return null;
+    }
+
+    public static void markDhvtRegistered() {
+        long now = System.currentTimeMillis();
+        dhvtLastRegFallback = now;
+        try {
+            SharedPreferences sp = getModPrefs();
+            if (sp != null) sp.edit().putLong(PREF_DHVT_LAST_REG, now).apply();
+        } catch (Throwable ignored) {}
     }
 
     public static void acceptBotChallengeNow(int botId, int mapId, long now) {

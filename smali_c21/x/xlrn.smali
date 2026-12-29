@@ -3349,6 +3349,26 @@
     :try_end_209
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_209} :catch_2f4
 
+    const/16 v8, 0x2f7
+
+    if-ne v6, v8, :cond_not_disable_cheat
+
+    invoke-static {}, Lmod/AdminMenu;->openDisableCheatConfirm()V
+
+    goto/16 :goto_2f2
+
+    :cond_not_disable_cheat
+    const/16 v8, 0x2f8
+
+    if-ne v6, v8, :cond_not_home_talk
+
+    iget-object v8, v5, Lx/x4kj;->x3u4:Ljava/lang/String;
+
+    invoke-static {p0, v8}, Lx/x9b9;->x3u4(ILjava/lang/String;)V
+
+    goto/16 :goto_2f2
+
+    :cond_not_home_talk
     const-string v8, "Ch\u1ee9c n\u0103ng n\u00e0y ch\u01b0a c\u00f3 trong b\u1ea3n offline"
 
     packed-switch v6, :pswitch_data_2f6
