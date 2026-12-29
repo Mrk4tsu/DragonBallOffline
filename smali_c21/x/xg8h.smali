@@ -11330,14 +11330,9 @@
 
     const-string p0, "L\u01b0\u1ee1ng Long Nh\u1ea5t Th\u1ec3"
 
-    goto :goto_c5
-
-    :cond_c3
-    const-string p0, "H\u1ee3p th\u1ec3 b\u1eb1ng B\u00f4ng tai Porata"
-
-    :goto_c5
     invoke-static {p0}, Lx/xab6;->x3u4(Ljava/lang/String;)V
 
+    :cond_c3
     sget-object p0, Ljava/lang/System;->out:Ljava/io/PrintStream;
 
     return v0
@@ -16383,7 +16378,9 @@
         0x30 -> :sswitch_5
         0x31 -> :sswitch_5
         0x32 -> :sswitch_5
+        0x33 -> :sswitch_5
         0x70 -> :sswitch_5
+        0x71 -> :sswitch_5
         0x74 -> :sswitch_5
         0x81 -> :sswitch_5
         0x9a -> :sswitch_5
@@ -19568,6 +19565,26 @@
     goto :goto_11
 
     :cond_21
+    sget p0, Lx/x2qg;->xz82:I
+
+    const/16 v2, 0x33
+
+    if-eq p0, v2, :cond_unfuse_block
+
+    const/16 v2, 0x71
+
+    if-eq p0, v2, :cond_unfuse_block
+
+    const/16 v2, 0x81
+
+    if-ne p0, v2, :cond_unfuse_ok
+
+    :cond_unfuse_block
+    const-string p0, "Kh\u00f4ng th\u1ec3 t\u00e1ch h\u1ee3p th\u1ec3 trong s\u00e0n \u0111\u1ea5u"
+
+    goto :goto_11
+
+    :cond_unfuse_ok
     invoke-static {v0, v1}, Lx/xg8h;->x3u4(Lx/x7cd;Z)V
 
     return v3

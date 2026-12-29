@@ -120,13 +120,13 @@
 
     aput v8, v1, v7
 
+    const/16 v9, 0x32
+
+    aput v9, v1, v5
+
     sput-object v1, Lx/x296;->x3u4:[I
 
     new-array v1, v0, [I
-
-    const/16 v9, 0x2710
-
-    aput v9, v1, v5
 
     sput-object v1, Lx/x296;->xvkd:[I
 
@@ -166,61 +166,58 @@
 
     sput v9, Lx/x296;->xaqf:I
 
-    const/16 v9, 0xf
+    const/16 v9, 0x1f
 
     new-array v10, v9, [Lx/x7a4;
 
     sput-object v10, Lx/x296;->x3u4:[Lx/x7a4;
 
-    new-array v10, v5, [I
+    new-array v10, v0, [I
 
     sput-object v10, Lx/x296;->x4qd:[I
 
     new-array v9, v9, [I
 
-    aput v1, v9, v2
-
-    aput v7, v9, v4
-
-    const/16 v1, 0xc
-
-    aput v1, v9, v3
-
-    aput v4, v9, v7
-
-    const/16 v2, 0xe
-
-    aput v2, v9, v5
-
-    aput v6, v9, v0
-
-    const/16 v4, 0x9
-
-    aput v4, v9, v6
-
-    const/16 v6, 0xd
-
-    aput v6, v9, v8
-
-    aput v0, v9, v4
-
-    const/16 v0, 0xa
-
-    aput v0, v9, v0
-
-    const/16 v0, 0xb
-
-    aput v3, v9, v0
-
-    aput v0, v9, v1
-
-    aput v5, v9, v6
-
-    aput v8, v9, v2
+    fill-array-data v9, :array_dhvt_perm
 
     sput-object v9, Lx/x296;->xz82:[I
 
     return-void
+
+    :array_dhvt_perm
+    .array-data 4
+        0x0
+        0x10
+        0x8
+        0x18
+        0x4
+        0x14
+        0xc
+        0x1c
+        0x2
+        0x12
+        0xa
+        0x1a
+        0x6
+        0x16
+        0xe
+        0x1e
+        0x1
+        0x11
+        0x9
+        0x19
+        0x5
+        0x15
+        0xd
+        0x1d
+        0x3
+        0x13
+        0xb
+        0x1b
+        0x7
+        0x17
+        0xf
+    .end array-data
 
     :array_88
     .array-data 8
@@ -260,7 +257,7 @@
 
     const/16 v0, 0x17
 
-    const-string v1, "L\u1ecbch thi \u0111\u1ea5u trong ng\u00e0y\nNhi \u0111\u1ed3ng: 8h, 14h, 18h\nSi\u00eau c\u1ea5p 1: 9h, 13h, 19h\nSi\u00eau c\u1ea5p 2: 10h, 15h, 20h\nSi\u00eau c\u1ea5p 3: 11h, 16h, 21h\nNgo\u1ea1i h\u1ea1ng: 12h, 17h, 22h, 23h\n\nGi\u1ea3i th\u01b0\u1edfng khi th\u1eafng m\u1ed7i v\u00f2ng\nNhi \u0111\u1ed3ng: 2 ng\u1ecdc\nSi\u00eau c\u1ea5p 1: 4 ng\u1ecdc\nSi\u00eau c\u1ea5p 2: 6 ng\u1ecdc\nSi\u00eau c\u1ea5p 3: 8 ng\u1ecdc\nNgo\u1ea1i h\u1ea1ng: 10.000 v\u00e0ng\nV\u00f4 \u0111\u1ecbch: 5 vi\u00ean \u0111\u00e1 n\u00e2ng c\u1ea5p\n\nL\u1ec7 ph\u00ed \u0111\u0103ng k\u00fd b\u1eb1ng \u0111\u00fang m\u1ee9c th\u01b0\u1edfng m\u1ed7i v\u00f2ng. Ngo\u00e0i Ngo\u1ea1i h\u1ea1ng, s\u1ee9c m\u1ea1nh ph\u1ea3i \u0111\u00fang c\u1ea5p c\u1ee7a gi\u1ea3i \u0111ang di\u1ec5n ra. Sau khi \u0111\u0103ng k\u00fd h\u00e3y c\u00f3 m\u1eb7t t\u1ea1i \u0111\u00e2y sau 30 gi\u00e2y, \u0111\u1ebfn tr\u1ec5 s\u1ebd b\u1ecb lo\u1ea1i."
+    const-string v1, "Gi\u1ea3i Ngo\u1ea1i h\u1ea1ng (M\u1edf m\u1ecdi l\u00fac)\nTh\u1eddi gian ngh\u1ec9: 1 gi\u1edd sau m\u1ed7i l\u1ea7n tham gia\nS\u1ed1 th\u00ed sinh: 32 ng\u01b0\u1eddi (5 v\u00f2ng \u0111\u1ea5u)\n\nGi\u1ea3i th\u01b0\u1edfng:\nTh\u1eafng m\u1ed7i v\u00f2ng: 50 ng\u1ecdc\nV\u00f4 \u0111\u1ecbch: 500 ng\u1ecdc v\u00e0 5 vi\u00ean \u0111\u00e1 n\u00e2ng c\u1ea5p\n\nL\u1ec7 ph\u00ed \u0111\u0103ng k\u00fd: 50 ng\u1ecdc. Sau khi \u0111\u0103ng k\u00fd h\u00e3y c\u00f3 m\u1eb7t t\u1ea1i \u0111\u00e2y sau 30 gi\u00e2y, \u0111\u1ebfn tr\u1ec5 s\u1ebd b\u1ecb lo\u1ea1i."
 
     invoke-static {v0, v1}, Lx/x9b9;->x3u4(ILjava/lang/String;)V
 
@@ -309,7 +306,7 @@
 
     move-result-object v0
 
-    const/16 v2, 0x10
+    const/16 v2, 0x20
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuffer;->append(I)Ljava/lang/StringBuffer;
 
@@ -403,19 +400,9 @@
 .end method
 
 .method private static x3u4()I
-    .registers 2
+    .registers 1
 
-    invoke-static {}, Lx/x92o;->xyhq()J
-
-    move-result-wide v0
-
-    invoke-static {v0, v1}, Lx/x92o;->x3u4(J)I
-
-    move-result v0
-
-    invoke-static {v0}, Lx/x296;->x3u4(I)I
-
-    move-result v0
+    const/4 v0, 0x4
 
     return v0
 .end method
@@ -423,58 +410,40 @@
 .method static x3u4(I)I
     .registers 1
 
-    packed-switch p0, :pswitch_data_10
-
-    const/4 p0, -0x1
-
-    return p0
-
-    :pswitch_5
     const/4 p0, 0x4
 
     return p0
+.end method
 
-    :pswitch_7
-    const/4 p0, 0x3
+.method private static x3u4([III)I
+    .registers 5
 
-    return p0
+    if-lt p1, p2, :cond_mid
 
-    :pswitch_9
-    const/4 p0, 0x2
+    aget v0, p0, p1
 
-    return p0
+    return v0
 
-    :pswitch_b
-    const/4 p0, 0x1
+    :cond_mid
+    add-int v0, p1, p2
 
-    return p0
+    ushr-int/lit8 v0, v0, 0x1
 
-    :pswitch_d
-    const/4 p0, 0x0
+    invoke-static {p0, p1, v0}, Lx/x296;->x3u4([III)I
 
-    return p0
+    move-result v1
 
-    nop
+    add-int/lit8 v0, v0, 0x1
 
-    :pswitch_data_10
-    .packed-switch 0x8
-        :pswitch_d
-        :pswitch_b
-        :pswitch_9
-        :pswitch_7
-        :pswitch_5
-        :pswitch_b
-        :pswitch_d
-        :pswitch_9
-        :pswitch_7
-        :pswitch_5
-        :pswitch_d
-        :pswitch_b
-        :pswitch_9
-        :pswitch_7
-        :pswitch_5
-        :pswitch_5
-    .end packed-switch
+    invoke-static {p0, v0, p2}, Lx/x296;->x3u4([III)I
+
+    move-result v0
+
+    invoke-static {v1, v0}, Lx/x296;->x3u4(II)I
+
+    move-result v0
+
+    return v0
 .end method
 
 .method private static x3u4(II)I
@@ -629,7 +598,7 @@
 .end method
 
 .method private static x3u4(Lx/x7cd;I)I
-    .registers 2
+    .registers 5
 
     if-eqz p0, :cond_a
 
@@ -640,9 +609,26 @@
     :cond_5
     invoke-static {p0, p1}, Lx/xc40;->xyhq(Lx/x7cd;I)I
 
-    move-result p0
+    move-result v0
 
-    return p0
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sync_done
+
+    iget v2, p0, Lx/x7cd;->x4qd:I
+
+    iput v2, v1, Lx/xyhq;->xrzw:I
+
+    invoke-static {v2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v2
+
+    iput-object v2, v1, Lx/xyhq;->xvkd:Ljava/lang/String;
+
+    :cond_sync_done
+    return v0
 
     :cond_a
     :goto_a
@@ -1057,7 +1043,7 @@
     return-object v0
 
     :cond_b
-    const/16 v1, 0x32
+    const/16 v1, 0x1f4
 
     invoke-static {v0, v1}, Lx/x296;->x3u4(Lx/x7cd;I)I
 
@@ -1140,7 +1126,7 @@
 
     if-ne p0, v0, :cond_6
 
-    const-string p0, "Ngo\u1ea1i h\u1ea1ng\n(10k v\u00e0ng)"
+    const-string p0, "Ngo\u1ea1i h\u1ea1ng\n(50 ng\u1ecdc)"
 
     return-object p0
 
@@ -2734,7 +2720,7 @@
 
     const-string v5, "H\u1ee7y\n\u0111\u0103ng k\u00fd"
 
-    filled-new-array {v4, v5, v3, v2, v1}, [Ljava/lang/String;
+    filled-new-array {v4, v5, v3, v2}, [Ljava/lang/String;
 
     move-result-object v1
 
@@ -2779,7 +2765,7 @@
 
     const-string v5, "\u0110\u0103ng k\u00fd\ngi\u1ea3i \u0111\u1ea5u"
 
-    filled-new-array {v4, v5, v3, v2, v1}, [Ljava/lang/String;
+    filled-new-array {v4, v5, v3, v2}, [Ljava/lang/String;
 
     move-result-object v1
 
@@ -2816,7 +2802,7 @@
 
     move-result-object p0
 
-    filled-new-array {v4, v3, v2, v1}, [Ljava/lang/String;
+    filled-new-array {v4, v3, v2}, [Ljava/lang/String;
 
     move-result-object v1
 
@@ -3179,7 +3165,7 @@
 
     if-lt v4, v3, :cond_9a
 
-    const/16 v3, 0x10
+    const/16 v3, 0x20
 
     new-array v5, v3, [I
 
@@ -3200,119 +3186,47 @@
 
     aput v1, v0, v2
 
-    sget-object v0, Lx/x296;->x4qd:[I
-
     const/4 v1, 0x2
 
-    aget v2, v5, v1
+    const/4 v2, 0x3
 
-    const/4 v3, 0x3
-
-    aget v4, v5, v3
-
-    invoke-static {v2, v4}, Lx/x296;->x3u4(II)I
+    invoke-static {v5, v1, v2}, Lx/x296;->x3u4([III)I
 
     move-result v2
 
     aput v2, v0, v6
 
-    sget-object v0, Lx/x296;->x4qd:[I
-
     const/4 v2, 0x4
 
-    aget v2, v5, v2
+    const/4 v3, 0x7
 
-    const/4 v4, 0x5
+    invoke-static {v5, v2, v3}, Lx/x296;->x3u4([III)I
 
-    aget v4, v5, v4
+    move-result v3
 
-    invoke-static {v2, v4}, Lx/x296;->x3u4(II)I
+    aput v3, v0, v1
 
-    move-result v2
+    const/4 v1, 0x3
 
-    const/4 v4, 0x6
+    const/16 v3, 0x8
 
-    aget v4, v5, v4
+    const/16 v4, 0xf
 
-    const/4 v6, 0x7
+    invoke-static {v5, v3, v4}, Lx/x296;->x3u4([III)I
 
-    aget v6, v5, v6
+    move-result v3
 
-    invoke-static {v4, v6}, Lx/x296;->x3u4(II)I
+    aput v3, v0, v1
 
-    move-result v4
+    const/16 v3, 0x10
 
-    invoke-static {v2, v4}, Lx/x296;->x3u4(II)I
+    const/16 v4, 0x1f
 
-    move-result v2
+    invoke-static {v5, v3, v4}, Lx/x296;->x3u4([III)I
 
-    aput v2, v0, v1
+    move-result v3
 
-    sget-object v0, Lx/x296;->x4qd:[I
-
-    const/16 v1, 0x8
-
-    aget v1, v5, v1
-
-    const/16 v2, 0x9
-
-    aget v2, v5, v2
-
-    invoke-static {v1, v2}, Lx/x296;->x3u4(II)I
-
-    move-result v1
-
-    const/16 v2, 0xa
-
-    aget v2, v5, v2
-
-    const/16 v4, 0xb
-
-    aget v4, v5, v4
-
-    invoke-static {v2, v4}, Lx/x296;->x3u4(II)I
-
-    move-result v2
-
-    invoke-static {v1, v2}, Lx/x296;->x3u4(II)I
-
-    move-result v1
-
-    const/16 v2, 0xc
-
-    aget v2, v5, v2
-
-    const/16 v4, 0xd
-
-    aget v4, v5, v4
-
-    invoke-static {v2, v4}, Lx/x296;->x3u4(II)I
-
-    move-result v2
-
-    const/16 v4, 0xe
-
-    aget v4, v5, v4
-
-    const/16 v6, 0xf
-
-    aget v5, v5, v6
-
-    invoke-static {v4, v5}, Lx/x296;->x3u4(II)I
-
-    move-result v4
-
-    invoke-static {v2, v4}, Lx/x296;->x3u4(II)I
-
-    move-result v2
-
-    invoke-static {v1, v2}, Lx/x296;->x3u4(II)I
-
-    move-result v1
-
-    aput v1, v0, v3
-
-    sget-object v0, Ljava/lang/System;->out:Ljava/io/PrintStream;
+    aput v3, v0, v2
 
     return-void
 
@@ -3732,7 +3646,41 @@
     goto :goto_d8
 
     :cond_d5
-    invoke-static {v0, v1}, Lx/x296;->x3u4(J)V
+    const/4 v2, 0x0
+
+    sput-boolean v2, Lx/x296;->xvkd:Z
+
+    const/4 v3, 0x1
+
+    sput-boolean v3, Lx/x296;->x3u4:Z
+
+    sput-boolean v2, Lx/x296;->xyhq:Z
+
+    const-wide/16 v4, 0x7530
+
+    add-long/2addr v0, v4
+
+    sput-wide v0, Lx/x296;->x3u4:J
+
+    const/4 v3, -0x1
+
+    sput v3, Lx/x296;->xv4z:I
+
+    invoke-static {v2}, Lx/xle6;->x3u4(Z)V
+
+    invoke-static {}, Lx/xle6;->x3u4()V
+
+    invoke-static {}, Lx/xle6;->xvkd()V
+
+    const/16 v3, 0x34
+
+    const/16 v4, 0x180
+
+    const/16 v5, 0x150
+
+    invoke-static {v3, v4, v5}, Lx/x6uu;->x3u4(III)Z
+
+    goto :goto_d8
 
     :cond_d8
     :goto_d8
@@ -4069,15 +4017,13 @@
     goto/16 :goto_bb
 
     :cond_14
-    invoke-static {}, Lx/x296;->x3u4()Z
+    invoke-static {}, Lmod/AdminMenu;->checkDhvtCooldownMsg()Ljava/lang/String;
 
-    move-result v1
+    move-result-object v1
 
     if-eqz v1, :cond_20
 
-    const-string p0, "B\u1ea1n \u0111\u00e3 v\u00f4 \u0111\u1ecbch gi\u1ea3i tr\u01b0\u1edbc, vui l\u00f2ng \u0111\u1ee3i sang ng\u00e0y m\u1edbi."
-
-    invoke-static {p0}, Lx/xab6;->x3u4(Ljava/lang/String;)V
+    invoke-static {v1}, Lx/xab6;->x3u4(Ljava/lang/String;)V
 
     return-void
 
@@ -4167,6 +4113,8 @@
     iput-wide v3, v0, Lx/x7cd;->x3u4:J
 
     :goto_6b
+    invoke-static {}, Lmod/AdminMenu;->markDhvtRegistered()V
+
     sput p0, Lx/x296;->x004:I
 
     sput-boolean v2, Lx/x296;->x3u4:Z
@@ -4516,14 +4464,6 @@
 
     if-eqz v0, :cond_4b
 
-    const v2, 0xf1b31
-
-    invoke-static {v2}, Lx/x4jp;->x3u4(I)I
-
-    move-result v2
-
-    add-int/lit16 v2, v2, 0x2710
-
     sget-object v6, Lx/x296;->xvkd:[I
 
     sget v7, Lx/x296;->x004:I
@@ -4554,11 +4494,7 @@
     invoke-static {v0, v6}, Lx/x296;->x3u4(Lx/x7cd;I)I
 
     :goto_45
-    int-to-long v6, v2
-
-    invoke-static {v0, v6, v7}, Lx/x296;->x3u4(Lx/x7cd;J)J
-
-    move-result-wide v6
+    move-wide v6, v4
 
     goto :goto_4c
 
@@ -4862,7 +4798,7 @@
 
     sput-object v3, Lx/x296;->x3u4:Ljava/lang/String;
 
-    const-string p0, "B\u1ea1n \u0111\u00e3 th\u1eafng v\u00f2ng n\u00e0y. Tr\u1eadn ti\u1ebfp theo s\u1eafp di\u1ec5n ra."
+    const-string p0, "B\u1ea1n \u0111\u00e3 th\u1eafng v\u00f2ng n\u00e0y. H\u00e3y ch\u1edd 30 gi\u00e2y ngo\u00e0i v\u00f5 \u0111\u00e0i cho v\u00f2ng ti\u1ebfp theo."
 
     invoke-static {p0}, Lx/xab6;->x3u4(Ljava/lang/String;)V
 
