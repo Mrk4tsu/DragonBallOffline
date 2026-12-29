@@ -8621,6 +8621,10 @@
 
     if-eqz v3, :cond_235
 
+    add-int/lit8 v3, v3, 0x1
+
+    if-eqz v3, :cond_235
+
     invoke-static {v0, v1, v2, v4, v5}, Lx/xm4j;->x9xs(Lx/xyhq;Lx/xzs3;Lx/xyhq;J)V
 
     goto/16 :goto_606
