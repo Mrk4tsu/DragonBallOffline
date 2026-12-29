@@ -2040,7 +2040,7 @@
 
     move-result v1
 
-    const/4 v2, 0x4
+    const/4 v2, 0x7
 
     if-ge v1, v2, :cond_1e
 
@@ -2493,7 +2493,7 @@
 
     if-ltz p0, :cond_7
 
-    const/4 v0, 0x4
+    const/4 v0, 0x7
 
     if-ge p0, v0, :cond_7
 
