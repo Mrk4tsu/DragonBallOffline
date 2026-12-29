@@ -10144,8 +10144,6 @@
 
     if-ltz v0, :cond_198
 
-    goto :cond_47
-
     iget-byte v0, p0, Lx/x7cd;->xjjj:B
 
     const/4 v2, 0x2
@@ -10153,8 +10151,6 @@
     if-ne v0, v2, :cond_23
 
     iget-byte v0, p0, Lx/x7cd;->xmrf:B
-
-    if-nez v0, :cond_1b
 
     goto :goto_23
 
@@ -10177,8 +10173,6 @@
 
     iget-byte v0, p0, Lx/x7cd;->xmrf:B
 
-    if-ne v0, v2, :cond_2d
-
     goto :goto_35
 
     :cond_2d
@@ -10199,8 +10193,6 @@
     if-ne v0, v1, :cond_47
 
     iget-byte v0, p0, Lx/x7cd;->xmrf:B
-
-    if-ne v0, v3, :cond_3f
 
     goto :goto_47
 
