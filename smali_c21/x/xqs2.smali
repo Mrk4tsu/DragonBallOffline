@@ -10144,6 +10144,8 @@
 
     if-ltz v0, :cond_198
 
+    goto :cond_47
+
     iget-byte v0, p0, Lx/x7cd;->xjjj:B
 
     const/4 v2, 0x2

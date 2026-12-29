@@ -2766,6 +2766,9 @@ public final class AdminMenu {
                 byte g = fPlayerGender.getByte(player);
                 if (g >= 0 && g <= 2) gender = g;
             }
+            if (petType == 2) gender = 0;
+            else if (petType == 3) gender = 2;
+            else if (petType == 4) gender = 1;
             mCreatePetType.invoke(null, player, Byte.valueOf((byte) petType), Byte.valueOf(gender));
             if (mSaveNow != null && save != null) mSaveNow.invoke(save);
             ModLog.log("Created pet type=" + petType + " (" + PET_TYPE_NAMES[petType] + ") gender=" + gender);
