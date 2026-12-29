@@ -21375,6 +21375,36 @@
 
     invoke-static {v5, v6}, Lx/xg8h;->xyhq(J)V
 
+    if-eqz v3, :cond_pet_master_alive
+
+    iget-boolean v7, v3, Lx/xyhq;->xh52:Z
+
+    if-nez v7, :cond_pet_master_dead
+
+    iget v7, v3, Lx/xyhq;->x1oh:I
+
+    const/4 v8, 0x5
+
+    if-eq v7, v8, :cond_pet_master_dead
+
+    iget-wide v7, v3, Lx/xyhq;->xyhq:J
+
+    const-wide/16 v10, 0x0
+
+    cmp-long v12, v7, v10
+
+    if-gtz v12, :cond_pet_master_alive
+
+    :cond_pet_master_dead
+    const/4 v7, 0x0
+
+    iput-object v7, v2, Lx/xyhq;->x3u4:Lx/x9io;
+
+    iput-object v7, v2, Lx/xyhq;->x3u4:Lx/xyhq;
+
+    return-void
+
+    :cond_pet_master_alive
     invoke-static {v1, v2, v5, v6}, Lx/xg8h;->x3u4(Lx/x7cd;Lx/xyhq;J)V
 
     sget v7, Lx/xg8h;->xira:I

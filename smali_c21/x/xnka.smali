@@ -198,7 +198,7 @@
     goto :goto_25
 
     :cond_9
-    const-wide/16 v2, 0x2
+    const-wide/16 v2, 0x1
 
     div-long/2addr p1, v2
 
@@ -212,7 +212,7 @@
 
     add-long/2addr v4, v6
 
-    const-wide/16 v8, 0x14
+    const-wide/16 v8, 0xa
 
     mul-long v4, v4, v8
 
