@@ -3021,6 +3021,10 @@
 
     invoke-static {}, Lx/xahb;->x004()V
 
+    const-string v2, "T\u00ednh n\u0103ng n\u00e0y cho ph\u00e9p b\u1ea1n ch\u01a1i LAN Co-op c\u00f9ng b\u1ea1n b\u00e8 chung m\u1ea1ng. H\u00e3y m\u1edf m\u00e1y ch\u1ee7 l\u00ean, v\u00e0o th\u00f4ng tin m\u00e1y ch\u1ee7. Nh\u1eadp IP \u0111\u00f3 \u1edf b\u1ea1n b\u00e8 c\u1ee7a b\u1ea1n. Ch\u00fac b\u1ea1n vui v\u1ebb!"
+
+    invoke-static {v2}, Lx/xjcx;->x3u4(Ljava/lang/String;)V
+
     return-void
 
     :cond_29a

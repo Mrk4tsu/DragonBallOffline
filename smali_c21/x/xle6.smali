@@ -3736,6 +3736,12 @@
 
     invoke-virtual {p1, p0, p2}, Lx/xyhq;->x3u4(SS)V
 
+    const/4 p0, 0x0
+
+    const/4 p2, 0x0
+
+    invoke-static {p1, p0, p2}, Lx/x4jp;->x_drop_death_gold(Lx/xyhq;Lx/x7cd;Z)V
+
     :cond_3f
     return-void
 .end method
@@ -70196,11 +70202,13 @@
 
     invoke-static {v4, v5}, Lx/xle6;->xbf_tick(J)V
 
+    sget v1, Lx/x2qg;->xz82:I
+
+    invoke-static {v1, v4, v5}, Lmod/CostumeEffectManager;->tick(IJ)V
+
     sget-object v0, Lx/xle6;->x3u4:Lx/x6qt;
 
     if-nez v0, :cond_duel_active
-
-    sget v1, Lx/x2qg;->xz82:I
 
     invoke-static {v1, v4, v5}, Lmod/SmartBotAI;->tick(IJ)V
 
@@ -72313,6 +72321,10 @@
 
 .method private static x5y7(I)Z
     .registers 2
+
+    const/16 v0, 0x7e
+
+    if-eq p0, v0, :cond_allow_boss_race
 
     const/16 v0, 0x9b
 
@@ -81212,6 +81224,10 @@
 
 .method private static xmrf(I)Z
     .registers 2
+
+    const/16 v0, 0x7e
+
+    if-eq p0, v0, :cond_allow_boss_map
 
     const/16 v0, 0x9b
 

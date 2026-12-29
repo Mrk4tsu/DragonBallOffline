@@ -3079,6 +3079,25 @@
 
     if-gez v9, :cond_38
 
+    const/16 v10, 0x14
+
+    if-gt p2, v10, :cond_early_miss
+
+    const/16 v10, 0x64
+
+    invoke-static {v10}, Lx/x4jp;->x3u4(I)I
+
+    move-result v10
+
+    const/16 v11, 0x2d
+
+    if-ge v10, v11, :cond_early_miss
+
+    const/4 v9, 0x2
+
+    goto :cond_38
+
+    :cond_early_miss
     return v3
 
     :cond_30
@@ -15353,7 +15372,7 @@
 .method private static xz82(I)I
     .registers 2
 
-    const/16 v0, 0x28
+    const/16 v0, 0x32
 
     if-ge p0, v0, :cond_6
 
@@ -15362,7 +15381,7 @@
     return p0
 
     :cond_6
-    const/16 v0, 0x46
+    const/16 v0, 0x50
 
     if-ge p0, v0, :cond_c
 
@@ -15371,7 +15390,7 @@
     return p0
 
     :cond_c
-    const/16 v0, 0x58
+    const/16 v0, 0x5f
 
     if-ge p0, v0, :cond_12
 
@@ -15380,7 +15399,7 @@
     return p0
 
     :cond_12
-    const/16 v0, 0x61
+    const/16 v0, 0x63
 
     if-ge p0, v0, :cond_18
 

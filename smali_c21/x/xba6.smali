@@ -280,34 +280,7 @@
     goto :goto_24
 
     :cond_a
-    iget v1, p0, Lx/x7cd;->x2o2:I
-
     const/4 v2, 0x1
-
-    if-gtz v1, :cond_10
-
-    return v2
-
-    :cond_10
-    iget p0, p0, Lx/x7cd;->x2o2:I
-
-    int-to-long v3, p0
-
-    const-wide/16 v5, 0x3e8
-
-    mul-long v3, v3, v5
-
-    cmp-long p0, p1, v3
-
-    if-ltz p0, :cond_24
-
-    sub-long/2addr p1, v3
-
-    const-wide/32 v3, 0x5265c00
-
-    cmp-long p0, p1, v3
-
-    if-ltz p0, :cond_24
 
     return v2
 

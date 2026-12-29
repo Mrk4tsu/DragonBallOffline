@@ -15458,6 +15458,142 @@
     return-void
 .end method
 
+.method public static x_drop_death_gold(Lx/xyhq;Lx/x7cd;Z)V
+    .registers 10
+
+    if-nez p0, :cond_dg_chk_map
+
+    return-void
+
+    :cond_dg_chk_map
+    invoke-static {}, Lx/x15f;->x3u4()Lx/x15f;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_dg_map_ok
+
+    iget-object v0, v0, Lx/x15f;->x3u4:Lx/x7cd;
+
+    if-eqz v0, :cond_dg_map_ok
+
+    iget v0, v0, Lx/x7cd;->xvkd:I
+
+    const/16 v1, 0x33
+
+    if-eq v0, v1, :cond_dg_ret
+
+    const/16 v1, 0x71
+
+    if-eq v0, v1, :cond_dg_ret
+
+    const/16 v1, 0x81
+
+    if-ne v0, v1, :cond_dg_map_ok
+
+    :cond_dg_ret
+    return-void
+
+    :cond_dg_map_ok
+    if-eqz p2, :cond_dg_bot
+
+    if-nez p1, :cond_dg_p_gold
+
+    return-void
+
+    :cond_dg_p_gold
+    iget-wide v0, p1, Lx/x7cd;->x3u4:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v4, v0, v2
+
+    if-gtz v4, :cond_dg_p_pos
+
+    return-void
+
+    :cond_dg_p_pos
+    const-wide/32 v4, 0xf4240
+
+    cmp-long v6, v0, v4
+
+    if-lez v6, :cond_dg_chk_12k
+
+    const-wide/16 v2, 0x7ef4
+
+    goto :goto_dg_deduct
+
+    :cond_dg_chk_12k
+    const-wide/16 v4, 0x30d4
+
+    cmp-long v6, v0, v4
+
+    if-ltz v6, :cond_dg_all
+
+    move-wide v2, v4
+
+    goto :goto_dg_deduct
+
+    :cond_dg_all
+    move-wide v2, v0
+
+    :goto_dg_deduct
+    invoke-static {p1, v2, v3}, Lx/xpp4;->xyhq(Lx/x7cd;J)J
+
+    move-result-wide v0
+
+    long-to-int v1, v0
+
+    if-gtz v1, :cond_dg_pick_item
+
+    return-void
+
+    :cond_dg_bot
+    const/4 v0, 0x2
+
+    invoke-static {v0}, Lx/x4jp;->x3u4(I)I
+
+    move-result v0
+
+    if-nez v0, :cond_dg_bot_12k
+
+    const/16 v1, 0x7ef4
+
+    goto :cond_dg_pick_item
+
+    :cond_dg_bot_12k
+    const/16 v1, 0x30d4
+
+    :cond_dg_pick_item
+    const/16 v0, 0x3e8
+
+    if-ge v1, v0, :cond_dg_chk_10k
+
+    const/16 v0, 0xbc
+
+    goto :goto_dg_drop
+
+    :cond_dg_chk_10k
+    const/16 v0, 0x2710
+
+    if-ge v1, v0, :cond_dg_big
+
+    const/16 v0, 0xbd
+
+    goto :goto_dg_drop
+
+    :cond_dg_big
+    const/16 v0, 0xbe
+
+    :goto_dg_drop
+    iget v2, p0, Lx/xyhq;->xvkd:I
+
+    iget v3, p0, Lx/xyhq;->xyhq:I
+
+    invoke-static {v0, v1, v2, v3}, Lx/x4jp;->x3u4(IIII)I
+
+    return-void
+.end method
+
 .method static xyhq(Lx/xyhq;)V
     .registers 5
 
@@ -15525,6 +15661,10 @@
     int-to-short v2, v2
 
     invoke-virtual {p0, v0, v2}, Lx/xyhq;->x3u4(SS)V
+
+    const/4 v0, 0x1
+
+    invoke-static {p0, v1, v0}, Lx/x4jp;->x_drop_death_gold(Lx/xyhq;Lx/x7cd;Z)V
 
     :cond_3b
     invoke-static {p0}, Lx/x4jp;->x4qd(Lx/xyhq;)V
